@@ -77,6 +77,7 @@ class RouteAndSecurityIntegrationTest {
         registry.add("AUTH_SERVICE_URL", () -> gatewayBaseUrl);
         registry.add("USER_SERVICE_URL", () -> gatewayBaseUrl);
         registry.add("ORDER_SERVICE_URL", () -> gatewayBaseUrl);
+        registry.add("PAYMENT_SERVICE_URL", () -> gatewayBaseUrl);
         registry.add("spring.security.oauth2.resourceserver.jwt.jwk-set-uri",
                 () -> downstream.url("/.well-known/jwks.json").toString());
     }
@@ -296,6 +297,15 @@ class RouteAndSecurityIntegrationTest {
                 .exchange()
                 .expectStatus().isOk();
         assertThat(lastForwarded().getPath()).isEqualTo("/api/items");
+
+        client().post().uri("/api/payments")
+                .header("Authorization", "Bearer " + token)
+                .header("Content-Type", "application/json")
+                .bodyValue("{}")
+                .exchange()
+                .expectStatus().isOk();
+        assertThat(lastForwarded().getPath()).isEqualTo("/api/payments");
+        assertThat(lastForwarded().getHeader("X-User-Id")).isEqualTo("1");
     }
 
     @Test
