@@ -1,4 +1,4 @@
-package com.innoboard.apigateway.exception;
+package com.innowise.apigateway.exception;
 
 import java.time.Instant;
 

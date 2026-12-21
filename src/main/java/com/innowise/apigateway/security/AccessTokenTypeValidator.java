@@ -1,4 +1,4 @@
-package com.innoboard.apigateway.security;
+package com.innowise.apigateway.security;
 
 import org.springframework.security.oauth2.core.OAuth2Error;
 import org.springframework.security.oauth2.core.OAuth2TokenValidator;

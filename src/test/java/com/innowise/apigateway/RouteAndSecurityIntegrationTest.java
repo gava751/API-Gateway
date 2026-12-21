@@ -1,4 +1,4 @@
-package com.innoboard.apigateway;
+package com.innowise.apigateway;
 
 import com.nimbusds.jose.JWSAlgorithm;
 import com.nimbusds.jose.JWSHeader;
