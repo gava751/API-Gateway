@@ -1,4 +1,4 @@
-package com.innoboard.apigateway.filter;
+package com.innowise.apigateway.filter;
 
 import org.springframework.core.Ordered;
 import org.springframework.http.HttpHeaders;

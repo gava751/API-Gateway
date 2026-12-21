@@ -1,4 +1,4 @@
-package com.innoboard.apigateway.security;
+package com.innowise.apigateway.security;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
